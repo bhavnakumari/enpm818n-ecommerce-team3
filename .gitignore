@@ -1,0 +1,19 @@
+
+# macOS Finder files
+.DS_Store
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Local Terraform files
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+*.tfplan
+
+# Original SQL dump contains sample account data
+/starter-app/Database/ecommerce_1.sql
