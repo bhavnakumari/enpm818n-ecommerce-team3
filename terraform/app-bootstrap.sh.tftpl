@@ -1,0 +1,35 @@
+#!/bin/bash
+set -eu
+umask 077
+
+install -d -m 0700 /etc/enpm818n
+
+/usr/bin/python3 - <<'PY'
+import json
+import boto3
+
+client = boto3.client("secretsmanager", region_name="us-east-1")
+response = client.get_secret_value(SecretId=${jsonencode(secret_arn)})
+secret = json.loads(response["SecretString"])
+
+settings = {
+    "DB_HOST": ${jsonencode(db_host)},
+    "DB_NAME": "ecommerce_1",
+    "DB_USER": secret["username"],
+    "DB_PASSWORD": secret["password"],
+}
+
+with open("/etc/enpm818n/app-db.env", "w", encoding="utf-8") as env_file:
+    for name, value in settings.items():
+        escaped = value.replace("\\", "\\\\").replace('"', '\\"')
+        env_file.write(f'{name}="{escaped}"\n')
+PY
+
+install -d -m 0755 /etc/systemd/system/apache2.service.d
+cat > /etc/systemd/system/apache2.service.d/app-db.conf <<'EOF'
+[Service]
+EnvironmentFile=/etc/enpm818n/app-db.env
+EOF
+
+systemctl daemon-reload
+systemctl restart apache2
