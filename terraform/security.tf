@@ -55,3 +55,22 @@ resource "aws_vpc_security_group_ingress_rule" "db_from_app" {
   from_port                    = 3306
   to_port                      = 3306
 }
+
+
+resource "aws_vpc_security_group_ingress_rule" "alb_admin_http" {
+  security_group_id = aws_security_group.alb.id
+  cidr_ipv4         = "72.83.106.251/32"
+  description       = "enpm818n-team3-admin-https"
+  ip_protocol       = "tcp"
+  from_port         = 80
+  to_port           = 80
+}
+
+resource "aws_vpc_security_group_ingress_rule" "alb_admin_https" {
+  security_group_id = aws_security_group.alb.id
+  cidr_ipv4         = "72.83.106.251/32"
+  description       = "enpm818n-team3-admin-https"
+  ip_protocol       = "tcp"
+  from_port         = 443
+  to_port           = 443
+}

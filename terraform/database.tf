@@ -1,3 +1,4 @@
+
 resource "aws_db_subnet_group" "project" {
   name        = "enpm818n-team3-db-subnets"
   description = "Private subnets for the Team 3 MySQL database"
@@ -9,6 +10,23 @@ resource "aws_db_subnet_group" "project" {
 
   tags = {
     Name = "enpm818n-team3-db-subnets"
+  }
+}
+
+# Require encrypted TLS connections to the MySQL database.
+resource "aws_db_parameter_group" "tls" {
+  name        = "enpm818n-team3-mysql84-tls"
+  family      = "mysql8.4"
+  description = "TLS"
+
+  parameter {
+    name         = "require_secure_transport"
+    value        = "1"
+    apply_method = "immediate"
+  }
+
+  tags = {
+    Name = "enpm818n-team3-mysql84-tls"
   }
 }
 
@@ -27,6 +45,7 @@ resource "aws_db_instance" "project" {
   manage_master_user_password = true
 
   db_subnet_group_name   = aws_db_subnet_group.project.name
+  parameter_group_name   = aws_db_parameter_group.tls.name
   vpc_security_group_ids = [aws_security_group.db.id]
   publicly_accessible    = false
   multi_az               = true
