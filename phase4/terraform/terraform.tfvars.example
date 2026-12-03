@@ -1,0 +1,32 @@
+# Copy this file to terraform.tfvars (ignored by Git) before running terraform apply:
+#   cp terraform.tfvars.example terraform.tfvars
+
+aws_region          = "us-east-1"
+allowed_account_ids = ["361769595099"]
+
+# Existing Phase 1-2 Team 3 resource names (discovered automatically via data sources)
+alb_name         = "enpm818n-team3-alb"
+asg_name         = "enpm818n-team3-storefront-asg"
+rds_instance_id  = "enpm818n-team3-mysql"
+waf_web_acl_name = "enpm818n-team3-waf"
+
+# Existing Phase 1 alarms included in the CloudWatch Dashboard by default
+phase1_alarm_names = [
+  "enpm818n-cpu-team3-high",
+  "enpm818n-custom-team3-requests-high",
+  "enpm818n-custom-team3-demand-low",
+]
+
+# Optional: append Phase 3 CloudWatch Alarm ARNs once Phase 3 is merged
+extra_alarm_arns = [
+  # "arn:aws:cloudwatch:us-east-1:361769595099:alarm:enpm818n-latency-team3-high",
+  # "arn:aws:cloudwatch:us-east-1:361769595099:alarm:enpm818n-errorrates-team3-high",
+]
+
+monthly_budget_usd = "50"
+
+# Replace with actual Team 3 email addresses for budget notifications
+alert_emails = [
+  "teammate1@umd.edu",
+  "teammate2@umd.edu",
+]
