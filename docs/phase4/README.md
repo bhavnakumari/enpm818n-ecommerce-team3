@@ -6,6 +6,8 @@ than embedded code), AWS Console verification paths, live test results, and
 cost optimization analysis for **ENPM818N Team 3** (AWS Account `361769595099`,
 Region `us-east-1`, executed on **December 3, 2026**).
 
+> **Final Report Draft (with inline figures & Appendix)**: See [report.md](report.md) for the narrative, submission-ready Phase 4 report section with embedded screenshots (`Figure 1`–`Figure 5` inline and `Figure A1`–`Figure A6` in Appendix A).
+
 ---
 
 ## 1. Repository Change Scope and Feature Mapping
