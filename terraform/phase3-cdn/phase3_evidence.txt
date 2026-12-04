@@ -1,0 +1,35 @@
+CloudFront domain : d1czr9m2khwq3l.cloudfront.net
+Run at            : 2026-12-04 04:50:15 UTC
+
+== 1. S3 bucket is private (expect 403) ==
+HTTP 403
+
+== 2. CloudFront serves the object over HTTPS (expect 200) ==
+HTTP 200  content-type: text/css
+
+== 3. Gzip at the edge (expect content-encoding: gzip) ==
+HTTP/2 200 
+content-type: text/css
+content-encoding: gzip
+cache-control: public, max-age=86400
+x-cache: Miss from cloudfront
+via: 1.1 90aae5d559fbbbe252f6d8de0a8d7ca8.cloudfront.net (CloudFront)
+
+== 4. Bytes on the wire: uncompressed vs gzip ==
+uncompressed: 237964 bytes
+gzip        : 29786 bytes
+reduction   : 87.5%
+
+== 5. Edge cache: second request should be a Hit ==
+x-cache: Hit from cloudfront
+x-cache: Hit from cloudfront
+x-cache: Hit from cloudfront
+
+== 6. Response time, 5 requests (time_total, seconds) ==
+0.034767
+0.041292
+0.037568
+0.035400
+0.033332
+
+== 7. skipped: /index.php not served by CloudFront (S3-only mode) ==

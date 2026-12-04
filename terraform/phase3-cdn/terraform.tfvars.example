@@ -1,0 +1,15 @@
+# Copy to terraform.tfvars (git-ignored) and edit.
+owner          = "tameem"
+app_source_dir = "../../starter-app"   # the team repo's app folder
+
+# STEP A (tonight, no impact on teammates): S3 + CloudFront + gzip only
+enable_alb_origin = false
+
+# STEP B (after the team agrees): CloudFront in front of the whole storefront.
+# Phase 2 redirects ALB :80 -> :443 and the ACM cert covers enpm818n-team3.click,
+# so CloudFront must reach the ALB over HTTPS using that name.
+# enable_alb_origin       = true
+# alb_name                = "enpm818n-team3-alb"
+# alb_origin_protocol     = "https-only"
+# alb_origin_domain       = "enpm818n-team3.click"
+# create_alb_ingress_rule = true   # adds 443 from the CloudFront prefix list to enpm818n-team3-alb-sg
