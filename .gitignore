@@ -21,4 +21,5 @@
 # Phase 4 generated load-testing and cost-analysis outputs
 phase4/outputs/
 *.jtl
+jmeter.log
 
