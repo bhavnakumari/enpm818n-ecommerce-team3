@@ -5,6 +5,14 @@ resource "aws_autoscaling_group" "app" {
   max_size                  = 3
   health_check_type         = "ELB"
   health_check_grace_period = 180
+  metrics_granularity       = "1Minute"
+
+  enabled_metrics = [
+    "GroupDesiredCapacity",
+    "GroupInServiceInstances",
+    "GroupMinSize",
+    "GroupMaxSize",
+  ]
 
   vpc_zone_identifier = [
     aws_subnet.project["private-a"].id,
